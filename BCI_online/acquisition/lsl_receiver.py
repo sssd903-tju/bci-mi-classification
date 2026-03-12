@@ -4,7 +4,7 @@ LSL数据接收器 - 从EEG设备实时接收数据流
 """
 import time
 import numpy as np
-from pylsl import StreamInlet, resolve_stream
+from pylsl import StreamInlet, resolve_streams
 
 class LSLReceiver:
     def __init__(self, stream_name='EEG', stream_type='EEG'):
@@ -33,7 +33,7 @@ class LSLReceiver:
         print(f"Looking for LSL stream: {self.stream_name} ({self.stream_type})")
 
         # 解析可用流
-        streams = resolve_stream('type', self.stream_type, timeout=timeout)
+        streams = resolve_streams('type', self.stream_type, timeout=timeout)
 
         if not streams:
             print(f"No {self.stream_type} streams found!")
@@ -70,7 +70,7 @@ class LSLReceiver:
 
         print(f"Connected to {self.stream_name}:")
         print(f"  Channels: {self.n_channels} ({', '.join(self.channel_names)})")
-        print(".1f"
+        print(f"  Sampling rate: {self.sfreq:.1f} Hz")
         return True
 
     def pull_chunk(self, timeout=0.0):

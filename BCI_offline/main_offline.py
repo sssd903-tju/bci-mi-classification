@@ -1,6 +1,7 @@
 # BCI_offline/main_offline.py
 import os
 import sys
+from pathlib import Path
 import numpy as np
 import scipy.signal as signal
 import joblib
@@ -9,9 +10,14 @@ import moabb
 from moabb.datasets import BNCI2014_001
 from mne import Epochs, find_events
 
-# 导入全局参数
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'shared'))
-from config.global_params import *
+# 导入全局参数 - 添加项目根目录到 sys.path 用于运行
+project_root = str(Path(__file__).parent.parent)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from shared.config.global_params import (
+    SFREQ, F_MIN, F_MAX, T_MIN, T_MAX, BASELINE, CSP_COMPONENTS
+)
 
 def train_for_subject(subject_id):
     """为单个受试者训练模型并保存"""

@@ -4,7 +4,7 @@
 """
 import time
 import numpy as np
-from pylsl import StreamInlet, resolve_stream
+from pylsl import StreamInlet, resolve_streams
 
 class MarkerReceiver:
     def __init__(self, stream_name='StimulusMarkers', stream_type='Markers'):
@@ -34,7 +34,7 @@ class MarkerReceiver:
         """
         print(f"Looking for marker stream: {self.stream_name} ({self.stream_type})")
 
-        streams = resolve_stream('type', self.stream_type, timeout=timeout)
+        streams = resolve_streams('type', self.stream_type, timeout=timeout)
 
         if not streams:
             print(f"No {self.stream_type} streams found!")

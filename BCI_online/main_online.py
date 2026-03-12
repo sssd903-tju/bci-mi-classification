@@ -4,16 +4,23 @@
 """
 import os
 import sys
+from pathlib import Path
 import time
 import threading
 import signal
 import argparse
 
-# 添加项目路径
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'shared'))
+# 添加项目根目录和当前模块目录到路径
+project_root = str(Path(__file__).parent.parent)
+module_root = str(Path(__file__).parent)
+for path in [project_root, module_root]:
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
 # 导入全局参数
-from config.global_params import *
+from shared.config.global_params import (
+    SFREQ, F_MIN, F_MAX, T_MIN, T_MAX, BASELINE, CSP_COMPONENTS, BUFFER_LEN
+)
 
 # 导入各模块
 from acquisition.lsl_receiver import LSLReceiver
